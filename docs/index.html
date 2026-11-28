@@ -1724,6 +1724,322 @@
       transform: translateY(0);
     }
 
+    /* Theme Toggle Button & Parchment Reading Mode */
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-bright);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      background: var(--gold-soft);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="parchment"] {
+      --bg-deep: #f6f1e4;
+      --bg-navy: #efe6d2;
+      --bg-card: rgba(255, 252, 244, 0.9);
+      --bg-card-strong: rgba(255, 251, 240, 0.96);
+      --gold: #9a6b11;
+      --gold-bright: #7d5308;
+      --gold-soft: rgba(154, 107, 17, 0.12);
+      --emerald: #047857;
+      --emerald-bright: #065f46;
+      --emerald-soft: rgba(4, 120, 87, 0.12);
+      --amber: #b45309;
+      --crimson: #b91c1c;
+      --crimson-soft: rgba(185, 28, 28, 0.1);
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --border-gold: rgba(154, 107, 17, 0.3);
+      --border-subtle: rgba(100, 116, 139, 0.22);
+      --shadow-glow: 0 12px 34px rgba(60, 42, 12, 0.08);
+    }
+
+    [data-theme="parchment"] body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(4, 120, 87, 0.07), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(154, 107, 17, 0.1), transparent 38%),
+        linear-gradient(180deg, #f8f3e7 0%, #f1e9d6 50%, #f8f3e7 100%);
+    }
+
+    [data-theme="parchment"] .navbar {
+      background: rgba(248, 243, 231, 0.88);
+    }
+
+    [data-theme="parchment"] .hero-bg::after {
+      background:
+        linear-gradient(90deg, rgba(248, 243, 231, 0.94) 0%, rgba(248, 243, 231, 0.78) 55%, rgba(248, 243, 231, 0.62) 100%),
+        linear-gradient(180deg, rgba(248, 243, 231, 0.4) 0%, rgba(248, 243, 231, 0.96) 100%);
+    }
+
+    [data-theme="parchment"] .hero h1 {
+      background: linear-gradient(135deg, #1e293b 0%, #6b4506 55%, #9a6b11 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    [data-theme="parchment"] .hero-lead,
+    [data-theme="parchment"] .section-title,
+    [data-theme="parchment"] .pillar-card h3,
+    [data-theme="parchment"] .scenario-body h3,
+    [data-theme="parchment"] .timeline-body h3,
+    [data-theme="parchment"] .glossary-term,
+    [data-theme="parchment"] .quote-text,
+    [data-theme="parchment"] .metric-value,
+    [data-theme="parchment"] .repo-link-card strong,
+    [data-theme="parchment"] .sim-top h3,
+    [data-theme="parchment"] .gauge-score,
+    [data-theme="parchment"] .sim-stat strong,
+    [data-theme="parchment"] .conv-phase,
+    [data-theme="parchment"] .ebced-translit,
+    [data-theme="parchment"] .node-title {
+      color: #0f172a;
+    }
+
+    [data-theme="parchment"] .metric-card,
+    [data-theme="parchment"] .timeline-node,
+    [data-theme="parchment"] .ebced-phrase-box,
+    [data-theme="parchment"] .sim-output,
+    [data-theme="parchment"] .sim-chart-wrap,
+    [data-theme="parchment"] .simulator-panel,
+    [data-theme="parchment"] footer {
+      background: rgba(255, 251, 242, 0.92);
+    }
+
+    [data-theme="parchment"] .timeline-summary,
+    [data-theme="parchment"] .sim-diagnosis,
+    [data-theme="parchment"] .sim-prescription-text,
+    [data-theme="parchment"] .method-box p,
+    [data-theme="parchment"] .slider-header label {
+      color: #334155;
+    }
+
+    [data-theme="parchment"] .conv-field input,
+    [data-theme="parchment"] .glossary-search input {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    [data-theme="parchment"] .pillar-quote {
+      color: #5c3d07;
+      background: rgba(154, 107, 17, 0.08);
+    }
+
+    [data-theme="parchment"] .btn-primary {
+      color: #ffffff;
+    }
+
+    [data-theme="parchment"] .btn-secondary {
+      color: #065f46;
+    }
+
+    /* Comparative Civilization Matrix */
+    .matrix-wrap {
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      border: 1px solid var(--border-gold);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: 1rem 1.15rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    .matrix-table thead th {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-bright);
+    }
+
+    .matrix-table tbody tr:hover {
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .matrix-axis {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    /* Interactive Quiz Module */
+    .quiz-panel {
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--border-gold);
+    }
+
+    .quiz-progress-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+      margin-bottom: 1.35rem;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
+      transition: width 0.35s ease;
+    }
+
+    .quiz-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+    }
+
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+      color: #fca5a5;
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    /* Archive Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(2, 6, 16, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(640px, 94vw);
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      background: var(--bg-card-strong);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-head h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--text-main);
+    }
+
+    .modal-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      margin: 1rem 0 1.4rem;
+    }
+
+    .modal-list li {
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .timeline-detail,
@@ -1790,15 +2106,18 @@
 
         <ul class="nav-links">
           <li><a href="#zaman-cizelgesi">Zaman Çizelgesi</a></li>
-          <li><a href="#ebced-lab">Ebced &amp; Takvim</a></li>
+          <li><a href="#ebced-lab">Ebced</a></li>
           <li><a href="#altin-cag">Altın Çağ</a></li>
           <li><a href="#kirilma-senaryolari">Simülatör</a></li>
-          <li><a href="#alintilar">Alıntılar</a></li>
+          <li><a href="#karsilastirma">Matris</a></li>
+          <li><a href="#quiz">Test</a></li>
           <li><a href="#kavramlar">Sözlük</a></li>
-          <li><a href="#arsiv">Arşiv</a></li>
         </ul>
 
-        <span class="nav-pill">H. 1506 — 1545</span>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Tema değiştir">☀ Parşömen</button>
+          <span class="nav-pill">H. 1506 — 1545</span>
+        </div>
 
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menüyü aç/kapat">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1814,9 +2133,11 @@
         <a href="#ebced-lab">02 · Ebced &amp; Hicri–Miladi Laboratuvarı</a>
         <a href="#altin-cag">03 · Altın Çağ'ın 6 Sütunu</a>
         <a href="#kirilma-senaryolari">04 · 2080+ Kırılma &amp; Simülatör</a>
-        <a href="#alintilar">05 · Külliyat Alıntıları</a>
-        <a href="#kavramlar">06 · İnteraktif Kavramlar Sözlüğü</a>
-        <a href="#arsiv">07 · Depo Arşivi &amp; Manevi Sed 2.0</a>
+        <a href="#karsilastirma">05 · Karşılaştırmalı Medeniyet Matrisi</a>
+        <a href="#alintilar">06 · Külliyat Alıntıları</a>
+        <a href="#quiz">07 · Tefekkür &amp; Kavrayış Testi</a>
+        <a href="#kavramlar">08 · İnteraktif Kavramlar Sözlüğü</a>
+        <a href="#arsiv">09 · Depo Arşivi &amp; Manevi Sed 2.0</a>
       </div>
     </div>
   </nav>
@@ -2441,6 +2762,96 @@
         <div class="glossary-grid" id="glossaryGrid" aria-live="polite"></div>
       </div>
     </section>
+
+    <!-- 6. Comparative Civilization Matrix -->
+    <section id="karsilastirma">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">06 / Makro Karşılaştırma</span>
+          <h2 class="section-title">Karşılaştırmalı Medeniyet Matrisi (1907 — 2120)</h2>
+          <p class="section-desc">
+            Üç tarihsel evrenin iman, bilim, yönetim, iktisat ve koruma mekanizmaları açısından yapısal kıyaslaması.
+            Detaylı analiz için <a href="../02-kronoloji-ve-metodoloji/karsilastirmali-medeniyet-matrisi.md">karsilastirmali-medeniyet-matrisi.md</a> dosyasına bakabilirsiniz.
+          </p>
+        </div>
+
+        <div class="matrix-wrap glass">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Analiz Ekseni</th>
+                <th>1907–1990 · Geçmiş Eşikler</th>
+                <th>2030–2080 · Altın Çağ</th>
+                <th>2082–2120 · Fetret &amp; Kapanış</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="matrix-axis">İman Biçimi</td>
+                <td>Taklitten <strong>Tahkiki İman</strong>'a geçiş mücadelesi</td>
+                <td>Akıl ve fenle barışık küresel <strong>Tahkiki İman</strong></td>
+                <td>3. nesil rehavetiyle <strong>Taklidi İman</strong>'a düşüş</td>
+              </tr>
+              <tr>
+                <td class="matrix-axis">Bilim &amp; Teknoloji</td>
+                <td>Pozitivist materyalizm ile din çatışması</td>
+                <td>Din–bilim barışı; enbiya mucizelerinin ufku</td>
+                <td>Transhümanizm, AI Tekilliği &amp; <em>Yeni Firavuniyet</em></td>
+              </tr>
+              <tr>
+                <td class="matrix-axis">Siyaset &amp; Yönetim</td>
+                <td>İmparatorlukların çözülüşü, istibdat krizleri</td>
+                <td><strong>Şahs-ı Manevî</strong>, Meşveret/Şûra ve İttihad-ı İslâm</td>
+                <td>Algoritmik istibdat veya sistemsel anarşi</td>
+              </tr>
+              <tr>
+                <td class="matrix-axis">İktisat &amp; Adalet</td>
+                <td>Kapitalizm–komünizm kutuplaşması (Ücretlilik)</td>
+                <td>Faizsiz, zekâtlı <strong>Serbestiyet &amp; Malikiyet</strong></td>
+                <td>Hiper-refah israfı; ardından altyapı çöküşüyle kıtlık</td>
+              </tr>
+              <tr>
+                <td class="matrix-axis">Koruma Kalkanı</td>
+                <td><strong>Manevi Sed 1.0:</strong> Ders halkaları &amp; Müsbet Hareket</td>
+                <td>Kur'an'ın elmas kılıcı (ikna/delil) &amp; Şûra</td>
+                <td><strong>Manevi Sed 2.0:</strong> Dijital Zühd, çevrimdışı hafıza</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Interactive Self-Assessment Quiz -->
+    <section id="quiz">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">07 / Tefekkür &amp; Kavrayış Ölçer</span>
+          <h2 class="section-title">8 Soruluk Stratejik Analiz Testi</h2>
+          <p class="section-desc">
+            Risale-i Nur sosyolojisi, Kastamonu Lâhikası ebced kronolojisi, 2080 sonrası kırılma vektörleri ve
+            Manevi Sed 2.0 kavramlarına dair kavrayışınızı test edin.
+          </p>
+        </div>
+
+        <div class="quiz-panel glass" id="quizPanel">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+          <div class="quiz-meta-row">
+            <span id="quizCounter">Soru 1 / 8</span>
+            <span id="quizScoreLive">Skor: 0</span>
+          </div>
+          <div id="quizBody">
+            <h3 class="quiz-question" id="quizQuestion"></h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+            <div style="display:flex; justify-content:flex-end; gap:0.65rem;">
+              <button type="button" class="btn btn-primary" id="quizNextBtn" style="display:none; padding:0.62rem 1.2rem; font-size:0.88rem;">Sonraki Soru →</button>
+              <button type="button" class="btn btn-secondary" id="quizRestartBtn" style="display:none; padding:0.62rem 1.2rem; font-size:0.88rem;">Testi Tekrarla</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer & Repo Links -->
@@ -2456,9 +2867,12 @@
         </p>
       </div>
 
-      <div class="section-header" style="margin-bottom:1.2rem;">
-        <span class="section-tag">Depo Klasörleri &amp; Hızlı Erişim</span>
-        <h2 class="section-title" style="font-size:1.45rem;">Gelecek-Projeksiyonu-ve-Kritik-Esikler Arşivi</h2>
+      <div class="section-header" style="margin-bottom:1.2rem; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:0.75rem;">
+        <div>
+          <span class="section-tag">Depo Klasörleri &amp; Hızlı Erişim</span>
+          <h2 class="section-title" style="font-size:1.45rem; margin-bottom:0;">Gelecek-Projeksiyonu-ve-Kritik-Esikler Arşivi</h2>
+        </div>
+        <button type="button" class="icon-btn" id="openArchiveOverviewBtn">Arşiv Rehberini Önizle</button>
       </div>
 
       <div class="repo-links-grid">
@@ -2504,6 +2918,36 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Archive Overview Modal -->
+  <div class="modal-backdrop" id="archiveModal" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="section-tag" style="margin-bottom:0.2rem;">Çevrimdışı Arşiv Rehberi</span>
+          <h3 id="archiveModalTitle">7 Bölümlük Araştırma Rotası</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeArchiveModal" aria-label="Kapat">✕</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted);">
+        Bu depo 18 derinlikli Markdown araştırması, 8 özgün banner ve bu çevrimdışı interaktif portaldan oluşur.
+        Önerilen okuma sırası:
+      </p>
+      <ul class="modal-list">
+        <li><strong>01 · Geçmişin Analizi:</strong> 1907 Şeyh Bahit diyaloğu, Osmanlı–Avrupa dönüşümü ve Komünizm Taunu karşısında Anadolu'da Manevi Sed.</li>
+        <li><strong>02 · Kronoloji &amp; Metodoloji:</strong> Kastamonu Lâhikası ebced projeksiyonu, İbn Haldun 3 nesil sentezi ve Karşılaştırmalı Medeniyet Matrisi.</li>
+        <li><strong>03 · Altın Çağ (2030–2080):</strong> Kılıcın kınına girmesi, İsevîlik–İslâmiyet ittifakı, Şahs-ı Manevî, Meşveret ve Edvâr-ı Hamse.</li>
+        <li><strong>04 · Fetret (2082–2120):</strong> 35 yıllık gizli hizmet evresi, Deccalizmin dönüşü, Kabz-ı Ervah ve Kâinat Okulunun kapanışı.</li>
+        <li><strong>05 · Teknolojik Distopya:</strong> Transhümanizm/AI kibri, 3. nesil rehaveti, Metaverse/BCI sanallaşması ve Modern Yecüc–Mecüc.</li>
+        <li><strong>06 · Kaynakça &amp; Kavramlar:</strong> Tematik Külliyat Alıntıları Antolojisi ve Klasik ↔ Modern Kavramlar Sözlüğü.</li>
+        <li><strong>07 · Manevi Sed 2.0 &amp; Koruma:</strong> Dijital çağda tahkiki iman, Dijital Zühd ve 4×4 Fetret Dayanıklılık Protokolü.</li>
+      </ul>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem; justify-content:flex-end;">
+        <a href="../02-kronoloji-ve-metodoloji/karsilastirmali-medeniyet-matrisi.md" class="btn btn-secondary" style="padding:0.55rem 1rem; font-size:0.84rem;">Karşılaştırmalı Matrisi Aç ↗</a>
+        <a href="../07-stratejik-dayaniklilik-ve-koruma/manevi-sed-2-0-dijital-cagda-tahkiki-iman.md" class="btn btn-primary" style="padding:0.55rem 1rem; font-size:0.84rem;">Manevi Sed 2.0'ı Aç ↗</a>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -3350,15 +3794,253 @@
           e.preventDefault();
           glossarySearchEl.focus();
           glossarySearchEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        } else if (e.key === "Escape" && mobileDrawer && mobileDrawer.classList.contains("open")) {
-          mobileDrawer.classList.remove("open");
-          if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+        } else if (e.key === "Escape") {
+          if (mobileDrawer && mobileDrawer.classList.contains("open")) {
+            mobileDrawer.classList.remove("open");
+            if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+          }
+          if (archiveModal && archiveModal.classList.contains("open")) {
+            archiveModal.classList.remove("open");
+          }
         } else if (!isTyping && e.key === "ArrowLeft") {
           selectTimeline(activeTlIndex - 1);
         } else if (!isTyping && e.key === "ArrowRight") {
           selectTimeline(activeTlIndex + 1);
         }
       });
+
+      /* ---------------------------------------------------------
+         5. Theme Switcher (Cyber-Dark <-> Parchment Reading Mode)
+      --------------------------------------------------------- */
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      function applyTheme(mode) {
+        if (mode === "parchment") {
+          document.documentElement.setAttribute("data-theme", "parchment");
+          if (themeToggleBtn) themeToggleBtn.textContent = "☾ Gece Modu";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          if (themeToggleBtn) themeToggleBtn.textContent = "☀ Parşömen";
+        }
+      }
+      try {
+        applyTheme(localStorage.getItem("gp_theme") || "dark");
+      } catch (_) {}
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", () => {
+          const next = document.documentElement.getAttribute("data-theme") === "parchment" ? "dark" : "parchment";
+          applyTheme(next);
+          try { localStorage.setItem("gp_theme", next); } catch (_) {}
+          showToast(next === "parchment" ? "Aydınlık Parşömen okuma modu aktif." : "Gece Siber-Akademik modu aktif.");
+        });
+      }
+
+      /* ---------------------------------------------------------
+         6. Archive Overview Modal
+      --------------------------------------------------------- */
+      const archiveModal = document.getElementById("archiveModal");
+      const openArchiveOverviewBtn = document.getElementById("openArchiveOverviewBtn");
+      const closeArchiveModal = document.getElementById("closeArchiveModal");
+      if (openArchiveOverviewBtn && archiveModal) {
+        openArchiveOverviewBtn.addEventListener("click", () => archiveModal.classList.add("open"));
+      }
+      if (closeArchiveModal && archiveModal) {
+        closeArchiveModal.addEventListener("click", () => archiveModal.classList.remove("open"));
+      }
+      if (archiveModal) {
+        archiveModal.addEventListener("click", (e) => {
+          if (e.target === archiveModal) archiveModal.classList.remove("open");
+        });
+      }
+
+      /* ---------------------------------------------------------
+         7. Interactive 8-Question Strategic Self-Assessment Quiz
+      --------------------------------------------------------- */
+      const quizData = [
+        {
+          q: "1907–1908'de Şeyh Bahit Efendi'nin sorusuna Bediüzzaman'ın verdiği 'ikili hamilelik' cevabında Osmanlı ve Avrupa için ne öngörülmüştür?",
+          opts: [
+            "Osmanlı bir Avrupa devletine, Avrupa ise bir İslam devletine hamiledir.",
+            "Her iki medeniyet de tamamen aynı anda yıkılacaktır.",
+            "Avrupa yalnızca askeri fetihle değişecektir.",
+            "Osmanlı hiçbir kurumsal dönüşüm yaşamayacaktır."
+          ],
+          ans: 0,
+          exp: "Osmanlı'dan Batı hukukunu benimseyen Türkiye Cumhuriyeti doğmuş; Avrupa'nın ise akıl, delil ve hakiki İsevilik yoluyla İslam hakikatlerine yöneleceği öngörülmüştür."
+        },
+        {
+          q: "Kastamonu Lâhikası'ndaki ebced analizinde 'Zâhirîne ale'l-hakkı' fıkrası hangi tarihsel eşiğe işaret eder?",
+          opts: [
+            "Hicri 1450 / Miladi 2029",
+            "Hicri 1506 / Miladi ~2082",
+            "Hicri 1542 / Miladi ~2117",
+            "Hicri 1545 / Miladi ~2120"
+          ],
+          ans: 1,
+          exp: "'Zâhirîne ale'l-hakkı' (hak üzerinde aşikâr ve galip olarak) fıkrası H. 1506 / M. ~2082 tarihine; aşikâr galibiyetin son sınırına işaret eder."
+        },
+        {
+          q: "Bediüzzaman'ın tüm ebced ve cifir okumalarının sonuna düştüğü metodolojik ihtiyat şerhi hangisidir?",
+          opts: [
+            "Edvâr-ı Hamse",
+            "Müsbet Hareket",
+            "Ve'l-ilmü indallâh (Gerçek ilim yalnızca Allah katındadır)",
+            "Hürriyet-i Şer'iye"
+          ],
+          ans: 2,
+          exp: "Bediüzzaman gaybı yalnızca Allah'ın bileceğini vurgulayarak bu tarihleri kesin dogma değil, işârî ihtimal ve sosyolojik ihtar olarak sunar."
+        },
+        {
+          q: "Sözler'deki 'Edvâr-ı Hamse' analizine göre insanlık 'Ücretlilik (Kapitalizm)' devrini yırtarak hangi devre geçecektir?",
+          opts: [
+            "Bedeviyet devrine",
+            "Feodal esaret devrine",
+            "Serbestiyet ve Malikiyet (faizsiz, zekâtlı sosyal adalet) devrine",
+            "Tam otomasyonlu tek merkezli diktatörlüğe"
+          ],
+          ans: 2,
+          exp: "Faizin kalkması ve zekâtın ihyasıyla 'sen çalış ben yiyeyim' düzeni yıkılır; insanlık serbestiyet ve malikiyet devrine geçer."
+        },
+        {
+          q: "İbn Haldun sentezi ve 2080 sonrası senaryoda 3. neslin en büyük kırılganlığı nedir?",
+          opts: [
+            "Aşırı fakirlik ve teknoloji yetersizliği",
+            "Hiper-refah ve rehavet içinde tahkiki imandan taklidi imana düşerek manevi bağışıklığı yitirmesi",
+            "Meşveret meclislerinin fazla güçlenmesi",
+            "Doğayla aşırı iç içe yaşaması"
+          ],
+          ans: 1,
+          exp: "Zorluk görmeden mutlak konfor içine doğan 3. nesil, sınanmamış taklidi iman ve dijital hedonizm nedeniyle içten çürümeye açık hale gelir."
+        },
+        {
+          q: "Metaverse ve Beyin-Bilgisayar Arayüzleri (BCI) kaynaklı 3. kırılma vektörü hangi temel tefekkür kanalını tıkar?",
+          opts: [
+            "Kitab-ı Kâinat'ı (doğayı, yıldızları ve fiziksel evreni) doğrudan okuma pratiğini",
+            "Klasik ticaret yollarını",
+            "Yalnızca dil öğrenimini",
+            "Tarımsal sulama tekniklerini"
+          ],
+          ans: 0,
+          exp: "Kurgusal dijital cennetlere göç eden insanlık fiziksel âlemden kopar; bu da Yaratıcı'nın kâinattaki ayetlerini okuma melekesini köreltir."
+        },
+        {
+          q: "2082–2117 arasındaki 35 yıllık fetret evresinin ardından H. 1542 (~2117) civarında gerçekleşeceği öngörülen hadise nedir?",
+          opts: [
+            "Yeni bir Altın Çağ başlangıcı",
+            "Kabz-ı Ervah (müminlerin kıyamet dehşetini görmemeleri için rahmetle vefatı)",
+            "Şeyh Bahit diyaloğunun tekrarı",
+            "Ücretlilik devrinin başlangıcı"
+          ],
+          ans: 1,
+          exp: "H. 1542 (~2117) civarında hakiki müminlerin ruhları ilahi rahmetle kabzedilir; ardından yeryüzünde inanan kalmamasıyla H. 1545 (~2120) kapanış eşiği gelir."
+        },
+        {
+          q: "Bu arşivde önerilen 'Manevi Sed 2.0' yaklaşımının temel unsurlarından biri hangisidir?",
+          opts: [
+            "Tüm teknolojileri tamamen yasaklamak",
+            "Tek bir merkezi sunucuya tüm hafızayı emanet etmek",
+            "Siber-teoloji (Mana-yı Harfî), Dijital Zühd, tahkiki eğitim ve dağıtık Şahs-ı Manevî ağları",
+            "Pasif bekleyiş ve toplumsal hayattan kopuş"
+          ],
+          ans: 2,
+          exp: "Manevi Sed 2.0 teknolojiyi reddetmez; onu Mana-yı Harfî bilinciyle araçsallaştırır, Dijital Zühd ve dağıtık şûra ağlarıyla 3. nesil direncini inşa eder."
+        }
+      ];
+
+      let quizIdx = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+
+      const quizCounterEl = document.getElementById("quizCounter");
+      const quizScoreLiveEl = document.getElementById("quizScoreLive");
+      const quizProgressFill = document.getElementById("quizProgressFill");
+      const quizQuestionEl = document.getElementById("quizQuestion");
+      const quizOptionsEl = document.getElementById("quizOptions");
+      const quizFeedbackEl = document.getElementById("quizFeedback");
+      const quizNextBtn = document.getElementById("quizNextBtn");
+      const quizRestartBtn = document.getElementById("quizRestartBtn");
+
+      function renderQuizQuestion() {
+        if (!quizQuestionEl) return;
+        quizAnswered = false;
+        const item = quizData[quizIdx];
+        quizCounterEl.textContent = "Soru " + (quizIdx + 1) + " / " + quizData.length;
+        quizScoreLiveEl.textContent = "Skor: " + quizScore;
+        quizProgressFill.style.width = ((quizIdx / quizData.length) * 100).toFixed(0) + "%";
+        quizQuestionEl.textContent = item.q;
+        quizFeedbackEl.classList.remove("show");
+        quizFeedbackEl.textContent = "";
+        quizNextBtn.style.display = "none";
+        quizRestartBtn.style.display = "none";
+
+        quizOptionsEl.innerHTML = "";
+        item.opts.forEach((optText, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-opt";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => handleQuizAnswer(i));
+          quizOptionsEl.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(choiceIdx) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        const item = quizData[quizIdx];
+        const buttons = Array.from(quizOptionsEl.children);
+        buttons.forEach((b, i) => {
+          b.disabled = true;
+          if (i === item.ans) b.classList.add("correct");
+          else if (i === choiceIdx) b.classList.add("wrong");
+        });
+        if (choiceIdx === item.ans) {
+          quizScore++;
+          quizScoreLiveEl.textContent = "Skor: " + quizScore;
+          quizFeedbackEl.textContent = "Doğru! " + item.exp;
+        } else {
+          quizFeedbackEl.textContent = "Açıklama: " + item.exp;
+        }
+        quizFeedbackEl.classList.add("show");
+        quizNextBtn.textContent = quizIdx === quizData.length - 1 ? "Sonucu Gör →" : "Sonraki Soru →";
+        quizNextBtn.style.display = "inline-flex";
+      }
+
+      function showQuizResult() {
+        quizProgressFill.style.width = "100%";
+        quizCounterEl.textContent = "Test Tamamlandı";
+        const pct = Math.round((quizScore / quizData.length) * 100);
+        let rank = "Tefekkür Yolcusu";
+        if (pct >= 85) rank = "Medeniyet Stratejisti (Tahkiki Zirve)";
+        else if (pct >= 60) rank = "Tahkiki Araştırmacı";
+        quizQuestionEl.textContent = "Sonuç: " + quizScore + " / " + quizData.length + " (%" + pct + ") — " + rank;
+        quizOptionsEl.innerHTML = "";
+        quizFeedbackEl.textContent =
+          "Gelecek Projeksiyonu ve Kritik Eşikler arşivindeki tüm bölümleri ve Manevi Sed 2.0 protokolünü inceleyerek kavrayışınızı derinleştirebilirsiniz.";
+        quizFeedbackEl.classList.add("show");
+        quizNextBtn.style.display = "none";
+        quizRestartBtn.style.display = "inline-flex";
+      }
+
+      if (quizNextBtn) {
+        quizNextBtn.addEventListener("click", () => {
+          if (quizIdx < quizData.length - 1) {
+            quizIdx++;
+            renderQuizQuestion();
+          } else {
+            showQuizResult();
+          }
+        });
+      }
+
+      if (quizRestartBtn) {
+        quizRestartBtn.addEventListener("click", () => {
+          quizIdx = 0;
+          quizScore = 0;
+          renderQuizQuestion();
+        });
+      }
+
+      renderQuizQuestion();
     })();
   </script>
 </body>

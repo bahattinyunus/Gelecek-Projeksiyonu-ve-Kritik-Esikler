@@ -1,0 +1,59 @@
+name: Deploy Interactive Portal to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble GitHub Pages site (preserving relative docs/ and assets/ paths)
+        run: |
+          mkdir -p _site/docs
+          cp -r docs/* _site/docs/
+          cp -r assets _site/assets
+          cp README.md _site/README.md
+          cp -r 01-gecmisin-analizi 02-kronoloji-ve-metodoloji 03-altin-cag-2030-2080 04-fetret-ve-maglubiyet-2082-2120 05-teknolojik-distopya-senaryolari 06-kaynakca-ve-kavramlar 07-stratejik-dayaniklilik-ve-koruma _site/
+          touch _site/.nojekyll
+          cat << 'EOF' > _site/index.html
+          <!DOCTYPE html>
+          <html lang="tr">
+          <head>
+            <meta charset="UTF-8" />
+            <meta http-equiv="refresh" content="0; url=./docs/index.html" />
+            <title>Gelecek Projeksiyonu ve Kritik Eşikler</title>
+          </head>
+          <body style="background:#040812;color:#edf2f7;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;">
+            <p>İnteraktif portala yönlendiriliyorsunuz… <a href="./docs/index.html" style="color:#f2d574;">Buraya tıklayın</a>.</p>
+          </body>
+          </html>
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
