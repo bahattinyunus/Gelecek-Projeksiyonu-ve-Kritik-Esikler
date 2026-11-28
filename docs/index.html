@@ -1294,11 +1294,442 @@
       color: var(--text-dim);
     }
 
+    /* Reading Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--emerald-bright), var(--gold-bright), var(--amber));
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* Mobile Menu Toggle & Drawer */
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.9rem 0 1.2rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+    }
+
+    .mobile-drawer a:hover {
+      border-color: var(--border-gold);
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+    }
+
+    /* Ebced & Hijri-Gregorian Lab */
+    .ebced-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    .ebced-panel {
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .ebced-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ebced-tab {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ebced-tab.active,
+    .ebced-tab:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+    }
+
+    .ebced-phrase-box {
+      padding: 1.2rem 1.35rem;
+      border-radius: var(--radius-md);
+      background: rgba(4, 9, 20, 0.78);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .ebced-arabic {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      color: var(--gold-bright);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    .ebced-translit {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #ffffff;
+      font-size: 1.02rem;
+    }
+
+    .ebced-meaning {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .ebced-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+    }
+
+    .ebced-metric {
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ebced-metric span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .ebced-metric strong {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+    }
+
+    .converter-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .conv-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--emerald-bright);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+    }
+
+    .conv-field input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(4, 9, 20, 0.88);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .conv-field input:focus {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .conv-result {
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .conv-phase {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .conv-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Simulator Shield Slider, Trajectory Chart & Prescription */
+    .slider-item.shield-item {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.07);
+    }
+
+    .slider-item.shield-item .slider-val {
+      color: var(--emerald-bright);
+    }
+
+    .sim-chart-wrap {
+      margin-top: 1.5rem;
+      padding: 1.2rem 1.35rem;
+      border-radius: var(--radius-md);
+      background: rgba(4, 9, 20, 0.85);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sim-chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .sim-chart-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    .sim-trajectory-svg {
+      width: 100%;
+      height: 170px;
+      display: block;
+    }
+
+    .sim-prescription {
+      margin-top: 1.15rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(212, 175, 55, 0.05));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .sim-prescription-text {
+      flex: 1 1 320px;
+      font-size: 0.9rem;
+      color: #d7e5f5;
+    }
+
+    .sim-prescription-text strong {
+      color: var(--emerald-bright);
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Interactive Glossary Section */
+    .glossary-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .glossary-search {
+      flex: 1 1 260px;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .glossary-search input {
+      width: 100%;
+      padding: 0.72rem 1rem 0.72rem 2.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(8, 17, 34, 0.85);
+      color: #ffffff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .glossary-search input:focus {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .glossary-search-icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-bright);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .glossary-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .glossary-card {
+      padding: 1.2rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glossary-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-gold);
+    }
+
+    .glossary-card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .glossary-term {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .glossary-cat {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .glossary-cat.cat-modern {
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+    }
+
+    .glossary-cat.cat-crisis {
+      background: var(--crimson-soft);
+      color: #fca5a5;
+    }
+
+    .glossary-origin {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--gold-bright);
+    }
+
+    .glossary-def {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .glossary-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 120;
+      padding: 0.75rem 1.2rem;
+      border-radius: 12px;
+      background: rgba(10, 22, 42, 0.96);
+      border: 1px solid var(--emerald);
+      color: #d1fae5;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .timeline-detail,
       .sim-grid,
-      .scenarios-grid {
+      .scenarios-grid,
+      .ebced-grid {
         grid-template-columns: 1fr;
       }
       .timeline-visual {
@@ -1306,10 +1737,17 @@
       }
     }
 
-    @media (max-width: 680px) {
-      .nav-links {
+    @media (max-width: 780px) {
+      .nav-links,
+      .nav-pill {
         display: none;
       }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 680px) {
       .hero {
         min-height: auto;
         padding: 3.2rem 0 3rem;
@@ -1319,38 +1757,67 @@
       }
       .timeline-body,
       .simulator-panel,
-      .carousel-box {
+      .carousel-box,
+      .ebced-panel {
         padding: 1.35rem;
+      }
+      .ebced-metrics,
+      .converter-inputs {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Navigation -->
   <nav class="navbar" aria-label="Ana Gezinme">
-    <div class="container navbar-inner">
-      <a href="#ust" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <polygon points="12 2 15.1 8.9 22 12 15.1 15.1 12 22 8.9 15.1 2 12 8.9 8.9 12 2"></polygon>
-            <circle cx="12" cy="12" r="2.6"></circle>
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="#ust" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 15.1 8.9 22 12 15.1 15.1 12 22 8.9 15.1 2 12 8.9 8.9 12 2"></polygon>
+              <circle cx="12" cy="12" r="2.6"></circle>
+            </svg>
+          </span>
+          <span>
+            <span class="brand-title">Gelecek Projeksiyonu</span>
+            <span class="brand-sub">1907 — 2120 • KRİTİK EŞİKLER</span>
+          </span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#zaman-cizelgesi">Zaman Çizelgesi</a></li>
+          <li><a href="#ebced-lab">Ebced &amp; Takvim</a></li>
+          <li><a href="#altin-cag">Altın Çağ</a></li>
+          <li><a href="#kirilma-senaryolari">Simülatör</a></li>
+          <li><a href="#alintilar">Alıntılar</a></li>
+          <li><a href="#kavramlar">Sözlük</a></li>
+          <li><a href="#arsiv">Arşiv</a></li>
+        </ul>
+
+        <span class="nav-pill">H. 1506 — 1545</span>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menüyü aç/kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
-        </span>
-        <span>
-          <span class="brand-title">Gelecek Projeksiyonu</span>
-          <span class="brand-sub">1907 — 2120 • KRİTİK EŞİKLER</span>
-        </span>
-      </a>
+        </button>
+      </div>
 
-      <ul class="nav-links">
-        <li><a href="#zaman-cizelgesi">Zaman Çizelgesi</a></li>
-        <li><a href="#altin-cag">Altın Çağ'ın 6 Sütunu</a></li>
-        <li><a href="#kirilma-senaryolari">2080+ Kırılma &amp; Simülatör</a></li>
-        <li><a href="#alintilar">Külliyat Alıntıları</a></li>
-        <li><a href="#arsiv">Repo Arşivi</a></li>
-      </ul>
-
-      <span class="nav-pill">H. 1506 — 1545</span>
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#zaman-cizelgesi">01 · Zaman Çizelgesi</a>
+        <a href="#ebced-lab">02 · Ebced &amp; Hicri–Miladi Laboratuvarı</a>
+        <a href="#altin-cag">03 · Altın Çağ'ın 6 Sütunu</a>
+        <a href="#kirilma-senaryolari">04 · 2080+ Kırılma &amp; Simülatör</a>
+        <a href="#alintilar">05 · Külliyat Alıntıları</a>
+        <a href="#kavramlar">06 · İnteraktif Kavramlar Sözlüğü</a>
+        <a href="#arsiv">07 · Depo Arşivi &amp; Manevi Sed 2.0</a>
+      </div>
     </div>
   </nav>
 
@@ -1459,6 +1926,74 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- 1B. Interactive Ebced & Hijri-Gregorian Chronology Lab -->
+    <section id="ebced-lab" style="padding-top: 1.5rem;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">01B / Kastamonu Lâhikası Laboratuvarı</span>
+          <h2 class="section-title">Ebced Fıkra Analizi ve Hicri ↔ Miladi Konumlandırıcı</h2>
+          <p class="section-desc">
+            Hadis-i şerifin üç temel ibaresinin ebced/cifir karşılıklarını inceleyin ve 1907–2130 arasındaki
+            herhangi bir yılı Hicri–Miladi olarak dönüştürüp medeniyet döngüsündeki yerini görün.
+          </p>
+        </div>
+
+        <div class="ebced-grid">
+          <div class="ebced-panel glass">
+            <div class="ebced-tabs" id="ebcedTabs" role="tablist" aria-label="Hadis İbareleri"></div>
+            <div class="ebced-phrase-box" aria-live="polite">
+              <div class="ebced-arabic" id="ebcedArabic"></div>
+              <div class="ebced-translit" id="ebcedTranslit"></div>
+              <div class="ebced-meaning" id="ebcedMeaning"></div>
+            </div>
+            <div class="ebced-metrics">
+              <div class="ebced-metric">
+                <span>Ebced / Hicri</span>
+                <strong id="ebcedHijri">H. 1506</strong>
+              </div>
+              <div class="ebced-metric">
+                <span>Yaklaşık Miladi</span>
+                <strong id="ebcedGregorian">M. 2082</strong>
+              </div>
+              <div class="ebced-metric">
+                <span>Dönemsel Evre</span>
+                <strong id="ebcedStage" style="font-size:0.9rem;">Zirve Sınırı</strong>
+              </div>
+            </div>
+            <p class="section-desc" id="ebcedNote" style="font-size:0.88rem; margin:0;"></p>
+          </div>
+
+          <div class="ebced-panel glass">
+            <div>
+              <span class="section-tag" style="margin-bottom:0.25rem;">Canlı Takvim Çevirici</span>
+              <h3 style="font-family:var(--font-serif); font-size:1.25rem; color:#fff;">Hicri ↔ Miladi Eşik Hesaplayıcı</h3>
+            </div>
+            <div class="converter-inputs">
+              <div class="conv-field">
+                <label for="convGregorian">Miladi Yıl (M.)</label>
+                <input type="number" id="convGregorian" min="1850" max="2200" value="2082" />
+              </div>
+              <div class="conv-field">
+                <label for="convHijri">Hicri Yıl (H.)</label>
+                <input type="number" id="convHijri" min="1265" max="1630" value="1506" />
+              </div>
+            </div>
+            <div class="conv-result" aria-live="polite">
+              <div class="conv-phase" id="convPhase">Kırılma Eşiği: Zâhirine ale'l-hakkı Sınırı</div>
+              <div class="conv-note" id="convNote"></div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+              <button type="button" class="preset-btn conv-quick" data-year="1908">1908 · Şeyh Bahit</button>
+              <button type="button" class="preset-btn conv-quick" data-year="2030">2030 · Bahar Başlangıcı</button>
+              <button type="button" class="preset-btn conv-quick" data-year="2082">2082 · H. 1506</button>
+              <button type="button" class="preset-btn conv-quick" data-year="2117">2117 · H. 1542</button>
+              <button type="button" class="preset-btn conv-quick" data-year="2120">2120 · H. 1545</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1744,6 +2279,15 @@
                 <input type="range" id="sAnarchy" min="0" max="100" value="54" />
                 <div class="slider-hint">Aşırı entegre AI/siber altyapıların çöküşüyle tetiklenebilecek Modern Yecüc-Mecüc kaosu.</div>
               </div>
+
+              <div class="slider-item shield-item">
+                <div class="slider-header">
+                  <label for="sShield">5. Manevi Sed 2.0 / Tahkiki İman &amp; Dijital Zühd Kalkanı</label>
+                  <span class="slider-val" id="vShield">42%</span>
+                </div>
+                <input type="range" id="sShield" min="0" max="100" value="42" />
+                <div class="slider-hint">Siber-teoloji, tahkiki eğitim, dağıtık şahs-ı manevî ve dijital zühd ile sağlanan koruyucu direnç.</div>
+              </div>
             </div>
 
             <div class="sim-output" aria-live="polite">
@@ -1771,7 +2315,60 @@
                   <strong id="dominantFactor">Teknolojik Kibir</strong>
                 </div>
               </div>
+
+              <button type="button" class="icon-btn" id="copySimReport" style="width:100%; margin-top:0.25rem;">
+                Simülasyon Raporunu Kopyala (Markdown)
+              </button>
             </div>
+          </div>
+
+          <div class="sim-chart-wrap">
+            <div class="sim-chart-head">
+              <span class="sim-chart-title">Dinamik Medeniyet Yörüngesi Projeksiyonu (1907 — 2120)</span>
+              <span class="badge badge-emerald" id="simHorizonTag">Tahmini Kırılma Eşiği: ~2082</span>
+            </div>
+            <svg class="sim-trajectory-svg" id="trajectorySvg" viewBox="0 0 760 170" role="img" aria-label="1907-2120 Medeniyet Dayanıklılık Yörüngesi">
+              <defs>
+                <linearGradient id="trajGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#60a5fa" />
+                  <stop offset="48%" stop-color="#34d399" />
+                  <stop offset="76%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#ef4444" />
+                </linearGradient>
+                <linearGradient id="trajFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#34d399" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#040812" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <line x1="40" y1="30" x2="730" y2="30" stroke="rgba(148,163,184,0.12)" stroke-dasharray="4 4" />
+              <line x1="40" y1="85" x2="730" y2="85" stroke="rgba(245,158,11,0.22)" stroke-dasharray="5 5" />
+              <line x1="40" y1="140" x2="730" y2="140" stroke="rgba(148,163,184,0.22)" />
+              <line x1="555" y1="20" x2="555" y2="140" stroke="rgba(245,158,11,0.45)" stroke-dasharray="3 3" />
+              <path id="trajAreaPath" d="" fill="url(#trajFill)"></path>
+              <path id="trajLinePath" d="" fill="none" stroke="url(#trajGrad)" stroke-width="3.2" stroke-linecap="round"></path>
+              <circle id="trajPeakDot" cx="380" cy="40" r="5" fill="#34d399" stroke="#040812" stroke-width="2"></circle>
+              <circle id="traj2082Dot" cx="555" cy="85" r="5.5" fill="#f59e0b" stroke="#040812" stroke-width="2"></circle>
+              <g font-family="Cascadia Code, Consolas, monospace" font-size="11" fill="#9fb0c7">
+                <text x="40" y="158">1907</text>
+                <text x="210" y="158">1980</text>
+                <text x="360" y="158">2050 (Altın Çağ)</text>
+                <text x="530" y="158" fill="#fcd34d">2082 (H.1506)</text>
+                <text x="695" y="158" fill="#fca5a5">2120</text>
+                <text x="6" y="34" font-size="10">Zirve</text>
+                <text x="6" y="89" font-size="10" fill="#fcd34d">Eşik</text>
+                <text x="6" y="142" font-size="10">Fetret</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sim-prescription" aria-live="polite">
+            <div class="sim-prescription-text">
+              <strong>Manevi Sed 2.0 • Dinamik Karşı Tedbir Önerisi</strong>
+              <span id="simPrescription"></span>
+            </div>
+            <a href="../07-stratejik-dayaniklilik-ve-koruma/manevi-sed-2-0-dijital-cagda-tahkiki-iman.md" class="btn btn-secondary" style="padding:0.6rem 1.05rem; font-size:0.84rem;">
+              Manevi Sed 2.0 Protokolünü Aç ↗
+            </a>
           </div>
         </div>
       </div>
@@ -1812,6 +2409,36 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Searchable Glossary & Cyber-Theology Bridge -->
+    <section id="kavramlar">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">05 / İnteraktif Lügatçe &amp; Siber-Teoloji Köprüsü</span>
+          <h2 class="section-title">Kavramlar Sözlüğü ve Klasik ↔ Modern Sentez</h2>
+          <p class="section-desc">
+            Risale-i Nur terminolojisi ile 21. yüzyıl fütürizmi arasındaki kavramsal köprüyü anlık olarak arayın ve filtreleyin.
+            Hızlı arama için klavyeden <kbd style="padding:0.1rem 0.4rem; border:1px solid var(--border-gold); border-radius:4px; font-family:var(--font-mono); color:var(--gold-bright);">/</kbd> tuşuna basabilirsiniz.
+          </p>
+        </div>
+
+        <div class="glossary-controls">
+          <div class="glossary-search">
+            <span class="glossary-search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="glossarySearch" placeholder="Kavram ara (örn. Tahkiki, Ebced, BCI, Manevi Sed)..." aria-label="Kavramlarda ara" />
+          </div>
+          <div class="glossary-filters" id="glossaryFilters" role="group" aria-label="Kavram kategorileri">
+            <button type="button" class="preset-btn active" data-cat="all">Tümü</button>
+            <button type="button" class="preset-btn" data-cat="iman">İman &amp; Metodoloji</button>
+            <button type="button" class="preset-btn" data-cat="medeniyet">Sosyoloji &amp; Medeniyet</button>
+            <button type="button" class="preset-btn" data-cat="fetret">Fetret &amp; Çöküş</button>
+            <button type="button" class="preset-btn" data-cat="modern">Siber-Teoloji &amp; Fütürizm</button>
+          </div>
+        </div>
+
+        <div class="glossary-grid" id="glossaryGrid" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -1863,18 +2490,20 @@
           <strong>06 — Kaynakça &amp; Kavramlar</strong>
           <span>../06-kaynakca-ve-kavramlar/</span>
         </a>
-        <a class="repo-link-card" href="../assets/banners/">
-          <strong>Görsel Banner Arşivi</strong>
-          <span>../assets/banners/</span>
+        <a class="repo-link-card" href="../07-stratejik-dayaniklilik-ve-koruma/manevi-sed-2-0-dijital-cagda-tahkiki-iman.md">
+          <strong>07 — Manevi Sed 2.0 &amp; Koruma</strong>
+          <span>../07-stratejik-dayaniklilik-ve-koruma/</span>
         </a>
       </div>
 
       <div class="footer-bottom">
         <span>Gelecek Projeksiyonu ve Kritik Eşikler • 1907 — 2120 Medeniyet Döngüsü</span>
-        <span>Standalone Offline Portal • Harici JS Bağımlılığı Yoktur</span>
+        <span>Kısayollar: ←/→ Zaman Çizelgesi · / Sözlük Ara · Çevrimdışı Portal</span>
       </div>
     </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -1937,7 +2566,7 @@
           title: "2030–2080: Altın Çağ ve Âhirzaman Baharı",
           caption: "Hakikatin zâhir, aşikâr ve galibane yükseldiği son büyük bahar",
           image: "../assets/banners/03-altin-cag-2030-2080.png",
-          fallbackImage: "../assets/banners/03-altin-cag-2030-2080.svg",
+          fallbackImage: "../assets/banners/hero-banner.svg",
           docLink: "../03-altin-cag-2030-2080/akil-bilim-ve-kilicin-kinina-girmesi.md",
           badges: [
             { text: "M. 2030–2080", cls: "badge-emerald" },
@@ -2087,20 +2716,201 @@
       selectTimeline(0);
 
       /* ---------------------------------------------------------
-         2. Interactive Risk Simulator
+         0. Scroll Progress, Mobile Drawer & Toast Utility
+      --------------------------------------------------------- */
+      const scrollProgressEl = document.getElementById("scrollProgress");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      window.addEventListener("scroll", () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        scrollProgressEl.style.width = pct.toFixed(1) + "%";
+      }, { passive: true });
+
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener("click", () => {
+          const isOpen = mobileDrawer.classList.toggle("open");
+          mobileMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+        mobileDrawer.querySelectorAll("a").forEach((a) => {
+          a.addEventListener("click", () => {
+            mobileDrawer.classList.remove("open");
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+         1B. Ebced Phrase Explorer & Hijri-Gregorian Converter
+      --------------------------------------------------------- */
+      const ebcedPhrases = [
+        {
+          id: "1506",
+          label: "H. 1506 · M. 2082",
+          arabic: "ظَاهِرِينَ عَلَى الْحَقِّ",
+          translit: "Zâhirîne ale'l-hakkı",
+          meaning: "“Hak üzerinde aşikâr ve galip olarak...”",
+          hijri: "H. 1506",
+          gregorian: "M. ~2082",
+          stage: "Aşikâr Galibiyet Sınırı",
+          note: "Kastamonu Lâhikası'nda hakikat davasının küresel ölçekte aşikâr ve galip seyrinin son sınırına işaret eden ebced eşiği. 2030–2080 Altın Çağ zirvesinin ardından gelen kırılma noktasıdır."
+        },
+        {
+          id: "1542",
+          label: "H. 1542 · M. 2117",
+          arabic: "لَا تَزَالُ طَائِفَةٌ مِنْ أُمَّتِي",
+          translit: "Lâ tezâlü tâifetün min ümmetî",
+          meaning: "“Ümmetimden bir taife devam edecektir...”",
+          hijri: "H. 1542",
+          gregorian: "M. ~2117",
+          stage: "35 Yıllık Gizli Hizmet Sonu",
+          note: "2082 ile 2117 arasındaki 35 yıllık fetret ve mağlubiyet döneminde çekirdek bir hakikat zümresinin gizli hizmetle varlığını koruyacağına, ardından rahmetli vefatla (Kabz-ı Ervah) sahneden çekileceğine işaret eder."
+        },
+        {
+          id: "1545",
+          label: "H. 1545 · M. 2120",
+          arabic: "حَتَّى يَأْتِيَ اللّٰهُ بِأَمْرِهِ",
+          translit: "Hattâ ye'tiyallâhü bi emrihî",
+          meaning: "“Ta ki Allah'ın emri (kıyamet) gelinceye kadar...”",
+          hijri: "H. 1545 (şedde ile)",
+          gregorian: "M. ~2120",
+          stage: "Kâinat Okulunun Kapanışı",
+          note: "Yeryüzünde 'Allah' diyen hakiki mümin kalmadığında kâinatın imtihan ve okul hikmetinin sona ermesine dair işârî eşik. Bediüzzaman her defasında 'Ve'l-ilmü indallâh' (gerçek ilim Allah katındadır) şerhini düşer."
+        }
+      ];
+
+      const ebcedTabsEl = document.getElementById("ebcedTabs");
+      const ebcedArabicEl = document.getElementById("ebcedArabic");
+      const ebcedTranslitEl = document.getElementById("ebcedTranslit");
+      const ebcedMeaningEl = document.getElementById("ebcedMeaning");
+      const ebcedHijriEl = document.getElementById("ebcedHijri");
+      const ebcedGregorianEl = document.getElementById("ebcedGregorian");
+      const ebcedStageEl = document.getElementById("ebcedStage");
+      const ebcedNoteEl = document.getElementById("ebcedNote");
+
+      function renderEbcedPhrase(index) {
+        const p = ebcedPhrases[index];
+        if (!p) return;
+        ebcedArabicEl.textContent = p.arabic;
+        ebcedTranslitEl.textContent = p.translit;
+        ebcedMeaningEl.textContent = p.meaning;
+        ebcedHijriEl.textContent = p.hijri;
+        ebcedGregorianEl.textContent = p.gregorian;
+        ebcedStageEl.textContent = p.stage;
+        ebcedNoteEl.textContent = p.note;
+        Array.from(ebcedTabsEl.children).forEach((el, i) => {
+          el.classList.toggle("active", i === index);
+          el.setAttribute("aria-selected", i === index ? "true" : "false");
+        });
+      }
+
+      if (ebcedTabsEl) {
+        ebcedPhrases.forEach((p, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ebced-tab" + (idx === 0 ? " active" : "");
+          btn.setAttribute("role", "tab");
+          btn.textContent = p.label;
+          btn.addEventListener("click", () => renderEbcedPhrase(idx));
+          ebcedTabsEl.appendChild(btn);
+        });
+        renderEbcedPhrase(0);
+      }
+
+      const convGregorian = document.getElementById("convGregorian");
+      const convHijri = document.getElementById("convHijri");
+      const convPhase = document.getElementById("convPhase");
+      const convNote = document.getElementById("convNote");
+
+      function describeCycleYear(gYear, hYear) {
+        const diff2082 = 2082 - gYear;
+        const diffText =
+          diff2082 > 0
+            ? "2082 (H. 1506) kırılma eşiğine " + diff2082 + " yıl kaldı."
+            : diff2082 === 0
+              ? "Tam 2082 (H. 1506) kırılma eşiği yılındasınız."
+              : "2082 (H. 1506) eşiğinin " + Math.abs(diff2082) + " yıl sonrasındasınız.";
+
+        if (gYear < 1920) {
+          convPhase.textContent = "Geçmiş Eşik: Şeyh Bahit & İkili Dönüşüm (1907–1920)";
+          convNote.textContent = "Osmanlı–Avrupa medeniyet dönüşümünün başladığı tarihsel zemin. " + diffText;
+        } else if (gYear < 1990) {
+          convPhase.textContent = "20. Yüzyıl: Komünizm Taunu & Anadolu'da Manevi Sed";
+          convNote.textContent = "Tahkiki iman ve müsbet hareketle materyalizme karşı kurulan manevi kalkan dönemi. " + diffText;
+        } else if (gYear < 2030) {
+          convPhase.textContent = "Hazırlık & Geçiş Penceresi (1990–2030)";
+          convNote.textContent = "Dijital devrim, yapay zekâ yükselişi ve Manevi Sed 2.0'ın inşa edilme zamanı. " + diffText;
+        } else if (gYear < 2082) {
+          convPhase.textContent = "Altın Çağ / Âhirzaman Baharı (2030–2080)";
+          convNote.textContent = "Akıl, bilim, şûra, İsevi–İslam ittifakı ve sosyal adaletin küresel yükseliş evresi. " + diffText;
+        } else if (gYear === 2082) {
+          convPhase.textContent = "Kritik Kırılma Eşiği: Zâhirine ale'l-hakkı (H. 1506)";
+          convNote.textContent = "Aşikâr galibiyetin zirveden zevale döndüğü, 3. nesil rehaveti ve teknolojik kibir eşiği. " + diffText;
+        } else if (gYear <= 2117) {
+          convPhase.textContent = "35 Yıllık Fetret, Gizlilik ve Mağlubiyet (2082–2117)";
+          convNote.textContent = "Teknolojik Deccalizm ve Modern Yecüc–Mecüc baskısı altında gizli hizmet evresi (H. " + hYear + "). " + diffText;
+        } else if (gYear <= 2120) {
+          convPhase.textContent = "Kabz-ı Ervah ve Kâinat Okulunun Kapanışı (2117–2120)";
+          convNote.textContent = "Müminlerin rahmetli vefatı ve H. 1545 (M. 2120) nihai eşik projeksiyonu. Ve'l-ilmü indallah.";
+        } else {
+          convPhase.textContent = "Projeksiyon Ufku Ötesi (2120+ · Ve'l-ilmü indallah)";
+          convNote.textContent = "Kastamonu Lâhikası ebced kronolojisinin işârî ufkunun ötesi; gaybı yalnız Allah bilir.";
+        }
+      }
+
+      function syncFromGregorian(val) {
+        const g = Math.max(1850, Math.min(2200, Math.round(Number(val) || 2082)));
+        const h = Math.round(((g - 622) * 33) / 32);
+        convGregorian.value = g;
+        convHijri.value = h;
+        describeCycleYear(g, h);
+      }
+
+      function syncFromHijri(val) {
+        const h = Math.max(1265, Math.min(1630, Math.round(Number(val) || 1506)));
+        const g = Math.round((h * 32) / 33 + 622);
+        convHijri.value = h;
+        convGregorian.value = g;
+        describeCycleYear(g, h);
+      }
+
+      if (convGregorian && convHijri) {
+        convGregorian.addEventListener("input", () => syncFromGregorian(convGregorian.value));
+        convHijri.addEventListener("input", () => syncFromHijri(convHijri.value));
+        document.querySelectorAll(".conv-quick").forEach((btn) => {
+          btn.addEventListener("click", () => syncFromGregorian(btn.dataset.year));
+        });
+        syncFromGregorian(2082);
+      }
+
+      /* ---------------------------------------------------------
+         2. Interactive Risk Simulator (5 Vectors + SVG Trajectory + Report)
       --------------------------------------------------------- */
       const sliders = {
         hubris: document.getElementById("sHubris"),
         complacency: document.getElementById("sComplacency"),
         virtual: document.getElementById("sVirtual"),
-        anarchy: document.getElementById("sAnarchy")
+        anarchy: document.getElementById("sAnarchy"),
+        shield: document.getElementById("sShield")
       };
 
       const labels = {
         hubris: document.getElementById("vHubris"),
         complacency: document.getElementById("vComplacency"),
         virtual: document.getElementById("vVirtual"),
-        anarchy: document.getElementById("vAnarchy")
+        anarchy: document.getElementById("vAnarchy"),
+        shield: document.getElementById("vShield")
       };
 
       const gaugeCircle = document.getElementById("gaugeCircle");
@@ -2109,13 +2919,20 @@
       const simDiagnosis = document.getElementById("simDiagnosis");
       const fetretRiskVal = document.getElementById("fetretRiskVal");
       const dominantFactor = document.getElementById("dominantFactor");
-      const presetBtns = document.querySelectorAll(".preset-btn");
+      const simPrescription = document.getElementById("simPrescription");
+      const simHorizonTag = document.getElementById("simHorizonTag");
+      const trajLinePath = document.getElementById("trajLinePath");
+      const trajAreaPath = document.getElementById("trajAreaPath");
+      const trajPeakDot = document.getElementById("trajPeakDot");
+      const traj2082Dot = document.getElementById("traj2082Dot");
+      const copySimReportBtn = document.getElementById("copySimReport");
+      const presetBtns = document.querySelectorAll(".preset-btn[data-preset]");
 
       const presets = {
-        golden: { hubris: 22, complacency: 18, virtual: 24, anarchy: 15 },
-        threshold: { hubris: 68, complacency: 64, virtual: 58, anarchy: 54 },
-        fetret: { hubris: 90, complacency: 86, virtual: 88, anarchy: 92 },
-        resilient: { hubris: 35, complacency: 15, virtual: 30, anarchy: 25 }
+        golden: { hubris: 22, complacency: 18, virtual: 24, anarchy: 15, shield: 82 },
+        threshold: { hubris: 68, complacency: 64, virtual: 58, anarchy: 54, shield: 42 },
+        fetret: { hubris: 90, complacency: 86, virtual: 88, anarchy: 92, shield: 14 },
+        resilient: { hubris: 48, complacency: 32, virtual: 44, anarchy: 38, shield: 90 }
       };
 
       const factorNames = {
@@ -2125,48 +2942,87 @@
         anarchy: "Sistemsel Anarşi"
       };
 
+      const factorPrescriptions = {
+        hubris:
+          "Acil Karşı Tedbir: Bilim ve YZ müfredatına 'Mana-yı Harfî' (sanat-sanatkâr ayrımı) ve bağımsız Siber-Etik Şûra denetimi entegre edilmeli; transhümanist 'Yeni Firavuniyet' söylemine karşı acziyet bilinci diri tutulmalıdır.",
+        complacency:
+          "Acil Karşı Tedbir: 3. nesil sendromunu kırmak için ezberci taklit yerine sorgulayıcı Tahkiki İman eğitimi, ihtiyarî iktisat/sadelik pratiği ve kuşaklararası canlı hafıza aktarımı devreye alınmalıdır.",
+        virtual:
+          "Acil Karşı Tedbir: Metaverse ve BCI kuşatmasına karşı günlük/haftalık 'Dijital Zühd' (teknolojik oruç), yüz yüze meşveret halkaları ve fiziksel doğayla (Kitab-ı Kâinat) doğrudan temas protokolü uygulanmalıdır.",
+        anarchy:
+          "Acil Karşı Tedbir: Hiper-kırılgan altyapılara manuel geri dönüş tamponları, çevrimdışı/analog bilgi arşivleri ve tek merkeze bağlı olmayan hücresel Şahs-ı Manevî dayanışma ağları kurulmalıdır."
+      };
+
       const CIRCUMFERENCE = 2 * Math.PI * 80; // 502.6548
+      let lastSimState = {};
+
+      function updateTrajectoryChart(resilience, shield) {
+        // Points across 1907 (x=40) -> 1980 (x=210) -> 2050 Peak (x=380) -> 2082 Threshold (x=555) -> 2120 End (x=725)
+        // y=26 is highest (100% resilience), y=138 is lowest (0% resilience)
+        const peakY = Math.max(24, Math.min(82, 92 - (resilience * 0.45 + shield * 0.25)));
+        const y2082 = Math.max(36, Math.min(132, 136 - resilience * 0.96));
+        const y2120 = Math.max(96, Math.min(138, 138 - resilience * 0.32));
+
+        const lineD =
+          "M 40 108 " +
+          "C 110 104, 155 82, 210 74 " +
+          "C 275 64, 325 " + peakY.toFixed(1) + ", 380 " + peakY.toFixed(1) + " " +
+          "C 445 " + peakY.toFixed(1) + ", 495 " + y2082.toFixed(1) + ", 555 " + y2082.toFixed(1) + " " +
+          "C 615 " + y2082.toFixed(1) + ", 670 " + y2120.toFixed(1) + ", 725 " + y2120.toFixed(1);
+
+        const areaD = lineD + " L 725 140 L 40 140 Z";
+
+        trajLinePath.setAttribute("d", lineD);
+        trajAreaPath.setAttribute("d", areaD);
+        trajPeakDot.setAttribute("cy", peakY.toFixed(1));
+        traj2082Dot.setAttribute("cy", y2082.toFixed(1));
+
+        const shiftYears = Math.round((resilience - 45) * 0.35);
+        const projectedYear = Math.max(2055, Math.min(2098, 2082 + shiftYears));
+        simHorizonTag.textContent = "Projeksiyon Eşiği: ~" + projectedYear + " (Referans: M. 2082 / H. 1506)";
+      }
 
       function updateSimulator() {
         const vals = {
           hubris: Number(sliders.hubris.value),
           complacency: Number(sliders.complacency.value),
           virtual: Number(sliders.virtual.value),
-          anarchy: Number(sliders.anarchy.value)
+          anarchy: Number(sliders.anarchy.value),
+          shield: Number(sliders.shield.value)
         };
 
         labels.hubris.textContent = vals.hubris + "%";
         labels.complacency.textContent = vals.complacency + "%";
         labels.virtual.textContent = vals.virtual + "%";
         labels.anarchy.textContent = vals.anarchy + "%";
+        labels.shield.textContent = vals.shield + "%";
 
-        // Weighted risk formula: hubris + complacency + virtual + anarchy (with synergy penalty if multiple > 70)
+        const riskVals = [vals.hubris, vals.complacency, vals.virtual, vals.anarchy];
         const baseRisk =
           vals.hubris * 0.27 +
           vals.complacency * 0.25 +
           vals.virtual * 0.22 +
           vals.anarchy * 0.26;
-        const highCount = Object.values(vals).filter((v) => v >= 70).length;
+        const highCount = riskVals.filter((v) => v >= 70).length;
         const synergyPenalty = highCount >= 3 ? 6 : highCount === 2 ? 3 : 0;
-        const fetretRisk = Math.min(100, Math.round(baseRisk + synergyPenalty));
+        const shieldMitigation = vals.shield * 0.24;
+        const fetretRisk = Math.max(0, Math.min(100, Math.round(baseRisk + synergyPenalty - shieldMitigation)));
         const resilience = Math.max(0, 100 - fetretRisk);
 
         resilienceScoreEl.textContent = resilience;
         fetretRiskVal.textContent = fetretRisk + "%";
 
-        // Update SVG circular gauge
         const offset = CIRCUMFERENCE * (1 - resilience / 100);
         gaugeCircle.style.strokeDasharray = CIRCUMFERENCE.toFixed(2);
         gaugeCircle.style.strokeDashoffset = offset.toFixed(2);
 
-        // Dominant risk factor
         let maxKey = "hubris";
-        Object.keys(vals).forEach((k) => {
+        ["hubris", "complacency", "virtual", "anarchy"].forEach((k) => {
           if (vals[k] > vals[maxKey]) maxKey = k;
         });
         dominantFactor.textContent = factorNames[maxKey];
+        simPrescription.textContent = factorPrescriptions[maxKey];
 
-        // Phase & Color classification
         let phaseText = "";
         let color = "#10b981";
         let bg = "rgba(16, 185, 129, 0.15)";
@@ -2177,7 +3033,7 @@
           color = "#34d399";
           bg = "rgba(16, 185, 129, 0.16)";
           diag =
-            "Tahkiki iman, bilimsel tefekkür ve şahs-ı manevî bilinci güçlü. Teknoloji araç konumunda kalıyor; medeniyet 2030–2080 ufkunda istikrarlı biçimde yükseliyor.";
+            "Manevi Sed 2.0 ve tahkiki iman direnci güçlü. Teknoloji araç konumunda kalıyor; medeniyet 2030–2080 ufkunda istikrarlı biçimde yükseliyor.";
         } else if (resilience >= 48) {
           phaseText = "Kırılgan Refah (İç Aşınma Uyarısı)";
           color = "#f2d574";
@@ -2185,7 +3041,7 @@
           diag =
             "Refah artarken manevi bağışıklık zayıflamaya başlamış. Özellikle '" +
             factorNames[maxKey] +
-            "' ekseninde önlem alınmazsa 3. nesilde tahkikten taklide düşüş hızlanabilir.";
+            "' ekseninde Manevi Sed 2.0 güçlendirilmezse 3. nesilde tahkikten taklide düşüş hızlanabilir.";
         } else if (resilience >= 28) {
           phaseText = "Kırılma Eşiği (M. 2082 / H. 1506)";
           color = "#f59e0b";
@@ -2208,6 +3064,17 @@
         simPhaseBadge.style.borderColor = color;
         simPhaseBadge.style.background = bg;
         simDiagnosis.textContent = diag;
+
+        updateTrajectoryChart(resilience, vals.shield);
+
+        lastSimState = {
+          vals,
+          resilience,
+          fetretRisk,
+          phaseText,
+          dominant: factorNames[maxKey],
+          prescription: factorPrescriptions[maxKey]
+        };
       }
 
       Object.values(sliders).forEach((el) => {
@@ -2225,10 +3092,35 @@
           sliders.complacency.value = p.complacency;
           sliders.virtual.value = p.virtual;
           sliders.anarchy.value = p.anarchy;
+          sliders.shield.value = p.shield;
           presetBtns.forEach((b) => b.classList.toggle("active", b === btn));
           updateSimulator();
         });
       });
+
+      if (copySimReportBtn) {
+        copySimReportBtn.addEventListener("click", () => {
+          const s = lastSimState;
+          const md = [
+            "## Medeniyet Dayanıklılık Simülasyon Raporu",
+            "- **Evre:** " + s.phaseText,
+            "- **Dayanıklılık Skoru:** " + s.resilience + "/100 (Fetret Riski: %" + s.fetretRisk + ")",
+            "- **Baskın Kırılma Vektörü:** " + s.dominant,
+            "- **Parametreler:** Teknolojik Kibir %" + s.vals.hubris + " | Refah Rehaveti %" + s.vals.complacency + " | Sanallaşma %" + s.vals.virtual + " | Siber Anarşi %" + s.vals.anarchy + " | Manevi Sed 2.0 %" + s.vals.shield,
+            "- **Stratejik Öneri:** " + s.prescription,
+            "- *Şerh: Ve'l-ilmü indallâh (Gelecek Projeksiyonu ve Kritik Eşikler)*"
+          ].join("\n");
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(md).then(
+              () => showToast("Simülasyon raporu Markdown olarak kopyalandı."),
+              () => showToast("Kopyalama başarısız; tarayıcı izni gerekiyor.")
+            );
+          } else {
+            showToast("Bu tarayıcıda pano erişimi desteklenmiyor.");
+          }
+        });
+      }
 
       updateSimulator();
 
@@ -2366,6 +3258,107 @@
       quoteCarousel.addEventListener("mouseleave", startAutoPlay);
 
       initQuotes();
+
+      /* ---------------------------------------------------------
+         4. Interactive Searchable Glossary & Keyboard Shortcuts
+      --------------------------------------------------------- */
+      const glossaryData = [
+        { term: "Tahkiki İman", cat: "iman", catLabel: "İman", origin: "Araştırmaya ve delile dayalı inanç", def: "Taklitten kurtulmuş; akıl, fen bilimleri ve tefekkürle sınanıp kökleşmiş, felsefi ve materyalist saldırılara dayanıklı sarsılmaz iman." },
+        { term: "Taklidi İman", cat: "iman", catLabel: "İman", origin: "Kültürel aktarım yoluyla inanç", def: "Delil ve tefekküre dayanmadan yalnızca çevreden görerek sürdürülen inanç. Refah çağlarında yeni şüphecilik akımlarına karşı kırılgandır." },
+        { term: "Manevi Sed 2.0", cat: "iman", catLabel: "İman", origin: "Dijital çağın koruyucu inanç kalkanı", def: "21. yüzyılın teknolojik kibir, dijital hedonizm ve sanallaşma tehditlerine karşı siber-teoloji, tahkiki eğitim ve dijital zühd ile örülen proaktif kalkan." },
+        { term: "Kitab-ı Kâinat", cat: "iman", catLabel: "İman", origin: "Evren kitabı (Mana-yı Harfî)", def: "Doğanın, yıldızların, hücrenin ve fiziksel evrenin Yaratıcı'nın isim ve sıfatlarını gösteren okunabilir bir kitap gibi tefekkür edilmesi." },
+        { term: "Müsbet Hareket", cat: "iman", catLabel: "İman", origin: "Yapıcı ve asayişi koruyan hareket", def: "Dâhilde şiddeti, isyanı ve anarşiyi reddederek iman, ikna, sabır ve toplumsal huzuru muhafaza ekseninde hareket etme prensibi." },
+        { term: "Şahs-ı Manevî", cat: "medeniyet", catLabel: "Medeniyet", origin: "Kolektif tüzel/manevi kişilik", def: "Tek adam yönetimi yerine ortak gaye etrafında birleşmiş kurumların, meclislerin ve toplulukların oluşturduğu ortak akıl ve temsil gücü." },
+        { term: "Meşveret & Şûra", cat: "medeniyet", catLabel: "Medeniyet", origin: "Kurumsal istişare ve ortak akıl", def: "Kararların otokrasiyle değil, uzmanlık paylaşımı, müzakere ve meclis iradesiyle alınması. Altın Çağ'ın siyasi omurgasıdır." },
+        { term: "Edvâr-ı Hamse", cat: "medeniyet", catLabel: "Medeniyet", origin: "İnsanlığın beş sosyal devri", def: "Vahşet → Bedeviyet → Kölelik/Esaret → Ücretlilik (Kapitalizm) → Serbestiyet ve Malikiyet (faizsiz, zekâtlı sosyal adalet) evrimi." },
+        { term: "İttihad-ı İslâm", cat: "medeniyet", catLabel: "Medeniyet", origin: "Federatif İslam Cumhuriyetleri Birliği", def: "Menfi milliyetçilik ve mezhep çatışmalarının aşılmasıyla her ülkenin iç işlerinde hür olduğu ortak adalet ve işbirliği çatısı." },
+        { term: "Ebced & Cifir", cat: "medeniyet", catLabel: "Medeniyet", origin: "Harflerin sayısal ve işârî okuması", def: "Kastamonu Lâhikası'nda hadis fıkralarının H. 1506 (2082), H. 1542 (2117) ve H. 1545 (2120) tarihlerine işaretini hesaplamada kullanılan işârî yöntem." },
+        { term: "Ve'l-ilmü indallah", cat: "iman", catLabel: "Metodoloji", origin: "Gerçek ilim Allah katındadır", def: "Bediüzzaman'ın tüm ebced/cifir okumalarının sonuna düştüğü metodolojik ihtiyat şerhi: kesin kehanet değil, kuvvetli ihtimal ve ihtar." },
+        { term: "Fetret (2082–2117)", cat: "fetret", catLabel: "Fetret", origin: "35 yıllık gizlilik ve mağlubiyet evresi", def: "Hakikatin aşikâr galibiyetinin sona erdiği, dinsizliğin ve anarşinin yeniden yükseldiği, inananların gizli hizmetle varlığını koruduğu ara dönem." },
+        { term: "Yeni Firavuniyet", cat: "fetret", catLabel: "Fetret", origin: "Teknolojik kibir ve benlik davası", def: "Transhümanizm ve yapay zekâ gücüyle şımaran insanın 'ölümü yendik, yaratıcıya ihtiyacımız yok' iddiasıyla ilahlık taslaması." },
+        { term: "Modern Yecüc–Mecüc", cat: "fetret", catLabel: "Fetret", origin: "Sistemsel ve dijital anarşi dalgası", def: "Hiper-entegre altyapıların siber savaş veya otonom YZ kriziyle çökmesi sonucu kaynak kıtlığıyla vahşileşen kitlelerin ürettiği küresel kaos." },
+        { term: "Kabz-ı Ervah", cat: "fetret", catLabel: "Fetret", origin: "Müminlerin rahmetli vefatı (~2117)", def: "Kıyametin dehşetini görmemeleri için yeryüzündeki son hakiki inananların ruhlarının ilahi şefkatle alınması." },
+        { term: "AI Singularity", cat: "modern", catLabel: "Siber-Teoloji", origin: "Yapay Zekâ Tekilliği", def: "Yapay zekânın insan zekâsını aşarak kendi kendini öngörülemez hızda geliştirdiği varsayımsal kırılma noktası." },
+        { term: "BCI & Metaverse", cat: "modern", catLabel: "Siber-Teoloji", origin: "Beyin-Bilgisayar Arayüzü / Hiper-Gerçeklik", def: "Duyuların doğrudan dijital evrenlere bağlanmasıyla fiziksel doğadan (Kitab-ı Kâinat) kopuş ve sanal sahte cennete hapsolma riski." },
+        { term: "Dijital Zühd", cat: "modern", catLabel: "Siber-Teoloji", origin: "Bilinçli teknolojik oruç ve dikkat egemenliği", def: "Algoritmik dopamin döngülerine ve dijital hedonizme karşı düzenli ekransız tefekkür, fiziksel doğa ve yüz yüze sohbet disiplini." },
+        { term: "Siber-Teoloji", cat: "modern", catLabel: "Siber-Teoloji", origin: "Cyber-Theology", def: "Yapay zekâ, nöroteknoloji ve ağ toplumunun inanç, ahlak ve insan doğası üzerindeki etkilerini inceleyen disiplinlerarası sentez çerçevesi." },
+        { term: "Sistemsel Kırılganlık", cat: "modern", catLabel: "Siber-Teoloji", origin: "Hyper-Fragility / Cascading Failure", def: "Enerji, finans ve gıda ağlarının tek bir dijital omurgaya sıkı bağlanması sonucu tek bir siber şokun zincirleme çöküş üretme riski." }
+      ];
+
+      const glossaryGridEl = document.getElementById("glossaryGrid");
+      const glossarySearchEl = document.getElementById("glossarySearch");
+      const glossaryFiltersEl = document.getElementById("glossaryFilters");
+      let activeGlossaryCat = "all";
+
+      function renderGlossary() {
+        if (!glossaryGridEl) return;
+        const q = (glossarySearchEl ? glossarySearchEl.value : "").trim().toLocaleLowerCase("tr");
+        const filtered = glossaryData.filter((item) => {
+          const matchCat = activeGlossaryCat === "all" || item.cat === activeGlossaryCat;
+          const matchQ =
+            !q ||
+            item.term.toLocaleLowerCase("tr").includes(q) ||
+            item.origin.toLocaleLowerCase("tr").includes(q) ||
+            item.def.toLocaleLowerCase("tr").includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (filtered.length === 0) {
+          glossaryGridEl.innerHTML =
+            '<div class="glossary-empty">Aramanızla eşleşen kavram bulunamadı. Farklı bir anahtar kelime deneyin.</div>';
+          return;
+        }
+
+        glossaryGridEl.innerHTML = filtered
+          .map((item) => {
+            const catCls =
+              item.cat === "modern" ? "cat-modern" : item.cat === "fetret" ? "cat-crisis" : "";
+            return (
+              '<article class="glossary-card">' +
+                '<div class="glossary-card-top">' +
+                  '<h3 class="glossary-term">' + item.term + "</h3>" +
+                  '<span class="glossary-cat ' + catCls + '">' + item.catLabel + "</span>" +
+                "</div>" +
+                '<div class="glossary-origin">' + item.origin + "</div>" +
+                '<p class="glossary-def">' + item.def + "</p>" +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+
+      if (glossarySearchEl) {
+        glossarySearchEl.addEventListener("input", renderGlossary);
+      }
+
+      if (glossaryFiltersEl) {
+        glossaryFiltersEl.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeGlossaryCat = btn.dataset.cat || "all";
+            glossaryFiltersEl.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+            renderGlossary();
+          });
+        });
+      }
+
+      renderGlossary();
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+        if (e.key === "/" && !isTyping && glossarySearchEl) {
+          e.preventDefault();
+          glossarySearchEl.focus();
+          glossarySearchEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (e.key === "Escape" && mobileDrawer && mobileDrawer.classList.contains("open")) {
+          mobileDrawer.classList.remove("open");
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+        } else if (!isTyping && e.key === "ArrowLeft") {
+          selectTimeline(activeTlIndex - 1);
+        } else if (!isTyping && e.key === "ArrowRight") {
+          selectTimeline(activeTlIndex + 1);
+        }
+      });
     })();
   </script>
 </body>

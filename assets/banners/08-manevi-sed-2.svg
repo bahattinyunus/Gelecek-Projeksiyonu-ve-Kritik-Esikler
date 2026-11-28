@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" width="1600" height="420">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06121C"/>
+      <stop offset="50%" stop-color="#0B222C"/>
+      <stop offset="100%" stop-color="#091324"/>
+    </linearGradient>
+    <radialGradient id="shieldGlow" cx="82%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#D4AF37" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#06121C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="emeraldGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="50%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="420" fill="url(#bg8)"/>
+  <rect width="1600" height="420" fill="url(#shieldGlow)"/>
+  <!-- Subtle Hex/Circuit Grid -->
+  <g stroke="#10B981" stroke-opacity="0.09" stroke-width="1">
+    <line x1="0" y1="105" x2="1600" y2="105"/>
+    <line x1="0" y1="210" x2="1600" y2="210"/>
+    <line x1="0" y1="315" x2="1600" y2="315"/>
+    <line x1="1120" y1="20" x2="1120" y2="400"/>
+    <line x1="1260" y1="20" x2="1260" y2="400"/>
+    <line x1="1400" y1="20" x2="1400" y2="400"/>
+  </g>
+  <!-- Shield + 8-Pointed Star Emblem Right -->
+  <g transform="translate(1310,212)" fill="none">
+    <path d="M0,-122 L104,-76 L104,12 C104,76 58,118 0,140 C-58,118 -104,76 -104,12 L-104,-76 Z" stroke="#10B981" stroke-width="2.6" fill="#10B981" fill-opacity="0.08"/>
+    <path d="M0,-96 L80,-58 L80,10 C80,60 44,92 0,110 C-44,92 -80,60 -80,10 L-80,-58 Z" stroke="#F5C76B" stroke-width="1.6" stroke-dasharray="6 4" stroke-opacity="0.8"/>
+    <!-- 8-point star -->
+    <polygon points="0,-46 13,-13 46,0 13,13 0,46 -13,13 -46,0 -13,-13" stroke="#FDE68A" stroke-width="2" fill="#F5C76B" fill-opacity="0.16"/>
+    <circle cx="0" cy="0" r="10" stroke="#6EE7B7" stroke-width="2" fill="#10B981" fill-opacity="0.45"/>
+    <!-- 4 Resilience Nodes -->
+    <circle cx="-104" cy="-76" r="5" fill="#6EE7B7"/>
+    <circle cx="104" cy="-76" r="5" fill="#6EE7B7"/>
+    <circle cx="0" cy="-122" r="6" fill="#FDE68A"/>
+    <circle cx="0" cy="140" r="6" fill="#FDE68A"/>
+  </g>
+  <rect x="20" y="20" width="1560" height="380" rx="12" fill="none" stroke="#10B981" stroke-opacity="0.32"/>
+  <g font-family="Segoe UI, system-ui, sans-serif">
+    <text x="90" y="138" font-size="15" letter-spacing="5" fill="#6EE7B7" font-weight="600">BÖLÜM 07 · STRATEJİK DAYANIKLILIK VE KORUMA PROTOKOLLERİ</text>
+    <text x="90" y="202" font-size="44" font-weight="800" fill="url(#emeraldGold)">Manevi Sed 2.0 ve Fetret Dayanıklılığı</text>
+    <text x="90" y="254" font-size="20" fill="#CBD5E1">Algoritmik Çağda Tahkiki İman · 3. Nesil Aşısı · Dijital Zühd · Dağıtık Şahs-ı Manevî</text>
+  </g>
+</svg>
